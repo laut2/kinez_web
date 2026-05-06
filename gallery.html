@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KINEZ Portfolio Gallery</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+KR:wght@300;400;500;700&display=swap"
+        rel="stylesheet">
+    <style>
+        /* --- 스타일은 기존과 동일 --- */
+        :root {
+            --primary-color: #0f172a;
+            --accent-color: #2563eb;
+            --text-dark: #1e293b;
+            --text-gray: #64748b;
+            --bg-light: #f8fafc;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Noto Sans KR', sans-serif;
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        header {
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .nav-wrapper {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--primary-color);
+        }
+
+        .logo span {
+            color: var(--accent-color);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            font-weight: 500;
+            color: var(--text-dark);
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-color);
+        }
+
+        .cta-button {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 10px 24px;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+
+        .page-header {
+            background: var(--primary-color);
+            color: white;
+            padding: 120px 0 60px;
+            text-align: center;
+        }
+
+        .page-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .page-header p {
+            color: #cbd5e1;
+        }
+
+        .filter-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin: 50px 0 30px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 10px 20px;
+            border: 1px solid #e2e8f0;
+            background: white;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--text-gray);
+            transition: all 0.3s;
+            font-size: 0.95rem;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: var(--accent-color);
+            color: white;
+            border-color: var(--accent-color);
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            padding-bottom: 100px;
+        }
+
+        .portfolio-item {
+            position: relative;
+            height: 250px;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            display: none;
+            /* 기본적으로 숨김, 로딩되면 보임 */
+        }
+
+        .portfolio-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .portfolio-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .item-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+            color: white;
+            padding: 20px;
+        }
+
+        .item-category {
+            font-size: 0.8rem;
+            color: var(--accent-color);
+            text-transform: uppercase;
+            font-weight: bold;
+            margin-right: 8px;
+        }
+
+        .item-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        footer {
+            background: var(--primary-color);
+            color: #94a3b8;
+            padding: 30px 0;
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="container nav-wrapper">
+            <a href="index.html" class="logo">KINEZ <span>SOLUTION</span></a>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="gallery.html" style="color:var(--accent-color);">Gallery</a></li>
+                    <li><a href="index.html#contact">Contact</a></li>
+                </ul>
+            </nav>
+            <a href="index.html#contact" class="cta-button">견적 문의하기</a>
+        </div>
+    </header>
+
+    <div class="page-header">
+        <div class="container">
+            <h1>Project Gallery</h1>
+            <p>KINEZ Creative Solution의 시공 사례를 확인하세요.</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="filter-buttons">
+            <button class="filter-btn active" onclick="filterSelection('all', this)">전체 보기</button>
+            <button class="filter-btn" onclick="filterSelection('net', this)">네트워크 (Network)</button>
+            <button class="filter-btn" onclick="filterSelection('sec', this)">보안/CCTV (Security)</button>
+            <button class="filter-btn" onclick="filterSelection('snd', this)">음향 (Sound)</button>
+            <button class="filter-btn" onclick="filterSelection('etc', this)">기타/사무실 (Others)</button>
+        </div>
+
+        <div class="portfolio-grid" id="galleryContainer">
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            &copy; 2024 Kinez Creative Solution. All Rights Reserved.
+        </div>
+    </footer>
+
+    <script>
+        // 1. 설정: 카테고리별로 몇 번까지 찾을까요? (넉넉하게 50으로 설정)
+        // 파일명 규칙: net_00.jpg ~ net_50.jpg
+        const config = [
+            { id: 'net', title: 'Network Infrastructure', max: 50 },
+            { id: 'sec', title: 'Security System', max: 50 },
+            { id: 'snd', title: 'Sound System (PA)', max: 50 },
+            { id: 'etc', title: 'Office & Others', max: 50 }
+        ];
+
+        const container = document.getElementById('galleryContainer');
+
+        // 2. 페이지 열리면 자동으로 사진 로딩 시작
+        window.onload = function () {
+            loadAllImages();
+        };
+
+        function loadAllImages() {
+            config.forEach(cat => {
+                for (let i = 0; i <= cat.max; i++) {
+                    // 숫자 두 자릿수로 만들기 (1 -> 01, 10 -> 10)
+                    let num = i.toString().padStart(2, '0');
+                    let fileName = `${cat.id}_${num}.jpg`; // 예: net_01.jpg
+                    let filePath = `kinez_web_foto/${fileName}`;
+
+                    // 이미지 생성 시도
+                    createImageElement(filePath, cat.id, cat.title);
+                }
+            });
+        }
+
+        function createImageElement(src, category, title) {
+            const img = new Image();
+            img.src = src;
+
+            // 이미지가 "성공적으로 로드되었을 때만" 화면에 추가
+            img.onload = function () {
+                const div = document.createElement('div');
+                div.className = `portfolio-item ${category}`; // 필터링용 클래스 추가
+                div.style.display = 'block'; // 로드되면 보이게
+
+                div.innerHTML = `
+                    <img src="${src}" alt="${title}">
+                    <div class="item-overlay">
+                        <span class="item-category">${category.toUpperCase()}</span>
+                        <span class="item-title">${title}</span>
+                    </div>
+                `;
+                container.appendChild(div);
+            };
+
+            // 이미지가 없으면(에러나면) 아무것도 안 함 (조용히 넘어감)
+            img.onerror = function () {
+                // 파일이 없으면 그냥 무시
+            };
+        }
+
+        // 3. 필터 버튼 기능
+        function filterSelection(category, btn) {
+            // 버튼 활성화 스타일
+            const btns = document.getElementsByClassName("filter-btn");
+            for (let i = 0; i < btns.length; i++) {
+                btns[i].classList.remove("active");
+            }
+            if (btn) btn.classList.add("active");
+
+            // 보여주기/숨기기
+            const items = container.getElementsByClassName("portfolio-item");
+            for (let i = 0; i < items.length; i++) {
+                if (category === 'all' || items[i].classList.contains(category)) {
+                    items[i].style.display = "block";
+                } else {
+                    items[i].style.display = "none";
+                }
+            }
+        }
+    </script>
+</body>
+
+</html>
